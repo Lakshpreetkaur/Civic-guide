@@ -34,7 +34,7 @@ export default function SchemeChecker() {
     setLoading(true);
     const f = {
       ...form,
-      income: parseFloat(form.income) || 9999999,
+      income: form.income === "" ? -1 : (parseFloat(form.income) ?? 0),
       age: parseInt(form.age) || 0,
     };
     setTimeout(() => {
